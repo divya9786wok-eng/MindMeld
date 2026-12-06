@@ -11,9 +11,14 @@ const userRoute = require("./routes/userRoutes");
 const app = express();
 app.use(express.json());
 
+
 const corsOptions = {
-  origin: ["http://localhost:3000","https://mind-beige.vercel.app"],
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  origin: [
+    "http://localhost:3000",
+    "https://mind-beige.vercel.app",
+    "https://mind-meld-dusky.vercel.app"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   credentials: true,
 };
 
