@@ -16,7 +16,7 @@ const Register = () => {
         e.preventDefault();
         const toastId = toast.loading("Registering...");
         try {
-            const response = await axios.post('https://mindmeld-ed1j.onrender.com/api/register', {
+            const response = await axios.post('https://mindmeld-edlj.onrender.com/api/register', {
                 email,
                 password,
                 name,
