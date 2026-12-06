@@ -86,7 +86,7 @@ const StroopTest = () => {
 
     try {
       const response = await axios.post(
-        `https://mind-c64g.onrender.com/api/cognitive-metrics`,
+        `https://mindmeld-edlj.onrender.com/api/cognitive-metrics`,
         { userDetails },
         { headers: { Authorization: `Bearer ${token}` } }
       );
