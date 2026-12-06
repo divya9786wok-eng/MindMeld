@@ -89,16 +89,17 @@ const TowerOfHanoi = () => {
         const optimalMoves = Math.pow(2, numDisks) - 1;
         const totalMoves = moves.length;
 
+        // Work out the accuracy as a NUMBER and send this value (not the old state)
+        let accuracyValue = 0;
         if (timer === 0 || totalMoves < optimalMoves) {
-            setAccuracy(0);
             toast.error("Game incomplete or not solved optimally. Accuracy is 0%.");
         } else {
-            const accuracyPercentage = calculateAccuracy();
-            setAccuracy(accuracyPercentage);
+            accuracyValue = Number(calculateAccuracy());
         }
+        setAccuracy(accuracyValue);
 
         setIsTimerRunning(false); // Stop the timer
-        sendPerformanceToBackend(totalTime, accuracy);
+        sendPerformanceToBackend(totalTime, accuracyValue);
     };
 
     const sendPerformanceToBackend = async (reactionTime, accuracy) => {
@@ -125,6 +126,10 @@ const TowerOfHanoi = () => {
             }
         } catch (error) {
             console.error('Error sending performance data to backend:', error);
+            toast.error(
+                'Could not save your score: ' +
+                (error.response?.data?.error || error.message)
+            );
         }
     };
 
