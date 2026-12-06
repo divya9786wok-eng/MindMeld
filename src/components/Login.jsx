@@ -17,7 +17,7 @@ const Login = () => {
     e.preventDefault();
     const toastId = toast.loading("Logging in...");
     try {
-      const response = await axios.post("https://mindmeld-ed1j.onrender.com/api/login", {
+      const response = await axios.post("https://mindmeld-edlj.onrender.com/api/login", {
         email,
         password,
       });
