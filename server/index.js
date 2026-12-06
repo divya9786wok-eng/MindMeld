@@ -18,11 +18,14 @@ const corsOptions = {
     "https://mind-beige.vercel.app",
     "https://mind-meld-dusky.vercel.app"
   ],
-  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 };
 
 app.use(cors(corsOptions));
+
+app.options(/.*/, cors(corsOptions));
 
 app.use("/api", authRoute);
 app.use("/api", userRoute);
